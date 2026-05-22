@@ -1,11 +1,12 @@
 package ec.edu.uce;
 
-import ec.edu.uce.application.service.EstudianteService;
-import ec.edu.uce.domain.model.Estudiante;
+import ec.edu.uce.application.service.ProfesorService;
+import ec.edu.uce.domain.model.Profesor;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
+
 
 @QuarkusMain
 public class Main {
@@ -17,39 +18,46 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        EstudianteService estudianteService;
+        ProfesorService profesorService;
+
 
         @Override
         public int run(String... args) throws Exception {
 
             System.out.println("Conectando a la base de datos Postgres...");
 
+            
             // Crear Estudiante
-            Estudiante estudiante = new Estudiante();
-            estudiante.setNombre("Sami");
-            estudiante.setApellido("Lopez");
-            estudiante.setFechaNacimiento(java.time.LocalDate.of(2002, 9, 2));
-            estudiante.setGenero("Femenino");
-            estudianteService.guardar(estudiante);
+            Profesor profesor = new Profesor();
+            profesor.setNombre("Juan");
+            profesor.setApellido("Perez");
+            profesor.setMateria("Ingles");
+            //profesorService.guardar(profesor);
 
-            Estudiante estudiante2 = new Estudiante();
-            estudiante2.setNombre("Carla");
-            estudiante2.setApellido("Perez");
-            estudiante2.setFechaNacimiento(java.time.LocalDate.of(2006, 3, 1));
-            estudiante2.setGenero("Masculino");
-            estudianteService.guardar(estudiante2);
+            Profesor profesor1 = new Profesor();
+            profesor1.setNombre("Maria");
+            profesor1.setApellido("Gomez");
+            profesor1.setMateria("Matematicas");
+            //profesorService.guardar(profesor1);
 
-            //Emininar Estudiante
-            estudianteService.eliminar(1);
-            System.out.println("Estudiante eliminado");
+            Profesor profesor2 = new Profesor();
+            profesor2.setNombre("Carlos");
+            profesor2.setApellido("Lopez");
+            profesor2.setMateria("Fisica");
+            //profesorService.guardar(profesor2);
 
-            // Actualizar Estudiante
-            Estudiante estudianteUp = this.estudianteService.buscar(2);
-            estudianteUp.setNombre("Vale Update");
-            this.estudianteService.actualizar(estudianteUp);
+            //Eliminar Profesor
+            //profesorService.eliminar(1);
+            //System.out.println("Profesor eliminado");
 
-            //Buscar Estudiante
-            System.out.println("Buscando estudiante con id 2..." + this.estudianteService.buscar(2).getNombre());
+            // Actualizar Profesor
+            //Profesor profesorUp = this.profesorService.buscar(2);
+            //profesorUp.setNombre("Pedro Actualizado");
+            //this.profesorService.actualizar(profesorUp);
+
+            //Buscar Profesor
+            System.out.println("Buscando profesor con id 3..." + this.profesorService.buscar(3).getNombre());
+            
             return 0;
         }
     }
