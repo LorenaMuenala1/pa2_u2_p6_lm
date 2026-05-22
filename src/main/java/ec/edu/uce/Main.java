@@ -45,7 +45,7 @@ public class Main {
             profesor2.setApellido("Lopez");
             profesor2.setMateria("Fisica");
             //profesorService.guardar(profesor2);
-
+            System.out.println("Profesores guardados en la base de datos.");
             //Eliminar Profesor
             //profesorService.eliminar(1);
             //System.out.println("Profesor eliminado");
