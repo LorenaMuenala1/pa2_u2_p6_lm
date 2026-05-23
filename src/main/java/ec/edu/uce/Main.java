@@ -1,12 +1,11 @@
 package ec.edu.uce;
 
-import ec.edu.uce.application.service.ProfesorService;
-import ec.edu.uce.domain.model.Profesor;
+import ec.edu.uce.application.service.EstudianteService;
+import ec.edu.uce.domain.model.Estudiante;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
-
 
 @QuarkusMain
 public class Main {
@@ -18,46 +17,24 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        ProfesorService profesorService;
-
+        EstudianteService estudianteService;
 
         @Override
         public int run(String... args) throws Exception {
 
             System.out.println("Conectando a la base de datos Postgres...");
 
-            
-            // Crear Estudiante
-            Profesor profesor = new Profesor();
-            profesor.setNombre("Juan");
-            profesor.setApellido("Perez");
-            profesor.setMateria("Ingles");
-            //profesorService.guardar(profesor);
 
-            Profesor profesor1 = new Profesor();
-            profesor1.setNombre("Maria");
-            profesor1.setApellido("Gomez");
-            profesor1.setMateria("Matematicas");
-            //profesorService.guardar(profesor1);
+            System.out.println("-----------Buscando todos los estudiantes-----------");
+            estudianteService.buscarTodos().forEach(System.out::println);
 
-            Profesor profesor2 = new Profesor();
-            profesor2.setNombre("Carlos");
-            profesor2.setApellido("Lopez");
-            profesor2.setMateria("Fisica");
-            //profesorService.guardar(profesor2);
-            System.out.println("Profesores guardados en la base de datos.");
-            //Eliminar Profesor
-            //profesorService.eliminar(1);
-            //System.out.println("Profesor eliminado");
+            System.out.println("-----------Buscando por nombre-----------");
+            estudianteService.buscarPorNombre("Aracely").forEach(System.out::println);
 
-            // Actualizar Profesor
-            //Profesor profesorUp = this.profesorService.buscar(2);
-            //profesorUp.setNombre("Pedro Actualizado");
-            //this.profesorService.actualizar(profesorUp);
+            System.out.println("-----------Buscando por cedula-----------");
+            System.out.println(estudianteService.buscarPorCedula("1543234567"));
 
-            //Buscar Profesor
-            System.out.println("Buscando profesor con id 3..." + this.profesorService.buscar(3).getNombre());
-            
+    
             return 0;
         }
     }
