@@ -24,8 +24,17 @@ public class Profesor {
     @Column(name = "prof_apellido")
     private String apellido;
 
+    @Column(name = "prof_edad")
+    private Integer edad;
+
     @Column(name = "prof_materia")
     private String materia;
+
+    @Column(name = "prof_sueldo")
+    private Double sueldo;
+
+    @Column(name = "prof_activo")
+    private Boolean activo;
 
     public Profesor() {
     }
@@ -61,4 +70,45 @@ public class Profesor {
         this.materia = materia;
     }
 
+    public Double getSueldo() {
+        return sueldo;
+    }
+
+    public void setSueldo(Double sueldo) {
+        this.sueldo = sueldo;
+    }
+
+    public Boolean getActivo() {
+        return activo;
+    }
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
+    }
+
+    public Integer getEdad() {
+        return edad;
+    }
+
+    public void setEdad(Integer edad) {
+        this.edad = edad;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Profesor{");
+        sb.append("id=").append(id);
+        sb.append(", nombre=").append(nombre);
+        sb.append(", apellido=").append(apellido);
+        sb.append(", edad=").append(edad);
+        sb.append(", materia=").append(materia);
+        sb.append(", sueldo=").append(sueldo);
+        sb.append(", activo=").append(activo);
+        sb.append('}');
+        return sb.toString();
+    }
+
+    
+
+    
 }

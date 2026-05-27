@@ -1,5 +1,7 @@
 package ec.edu.uce.application.service;
 
+import java.util.List;
+
 import ec.edu.uce.domain.model.Profesor;
 import ec.edu.uce.domain.repository.ProfesorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -25,4 +27,23 @@ public class ProfesorService {
         this.profesorRepository.eliminar(id);
     }
 
+    public List<Profesor> obtenerMejoresPagados() {
+        return this.profesorRepository.seleccionarMejoresPagados();
+    }
+
+    public List<Profesor> obtenerTodos() {
+        return this.profesorRepository.seleccionarTodos();
+    }
+
+    public List<Profesor> obtenerPorInicial(String inicial) {
+        return this.profesorRepository.seleccionarPorInicial(inicial);
+    }
+
+    public Profesor obtenerMasJoven() {
+        return this.profesorRepository.seleccionarMasJoven();
+    }
+
+    public List<Profesor> obtenerPorEdadMateria( Integer edad,String materia) {
+        return this.profesorRepository.seleccionarPorEdadMateria(edad,  materia);
+    }
 }

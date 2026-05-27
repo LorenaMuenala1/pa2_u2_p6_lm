@@ -1,5 +1,7 @@
 package ec.edu.uce.domain.repository;
 
+import java.util.List;
+
 import ec.edu.uce.domain.model.Profesor;
 
 public interface ProfesorRepository {
@@ -7,5 +9,16 @@ public interface ProfesorRepository {
     Profesor seleccionar(Integer id);
     void actualizar(Profesor profesor);
     void eliminar(Integer id);
+
+    //Buscar profesores activos y con sueldo mayor a 1000
+    List<Profesor> seleccionarMejoresPagados();
+    //Listar todos los profesores
+    List<Profesor> seleccionarTodos();
+    //Buscar profesores por la inicial de su nombre
+    List<Profesor> seleccionarPorInicial(String inicial);
+    //Buscar el profesor más joven
+    Profesor seleccionarMasJoven();
+    //Buscar profesores mayores de 30 años y que enseñen la materia Matemáticas
+    List<Profesor> seleccionarPorEdadMateria( Integer edad, String materia);
 
 }

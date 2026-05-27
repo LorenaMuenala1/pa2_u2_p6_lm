@@ -1,10 +1,13 @@
 package ec.edu.uce.infrastucture.repository;
 
+import java.util.List;
+
 import ec.edu.uce.domain.model.Profesor;
 import ec.edu.uce.domain.repository.ProfesorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
@@ -31,6 +34,51 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
     @Override
     public void eliminar(Integer id) {
         this.em.remove(this.seleccionar(id));        
+    }
+
+    @Override
+    public List<Profesor> seleccionarMejoresPagados() {
+        String jpql = "select p from Profesor p where p.activo = true and p.sueldo > 1000";
+        return this.em.createQuery(jpql, Profesor.class)
+                .getResultList();
+    }
+
+    @Override
+    public List<Profesor> seleccionarTodos() {
+        String jpql = "select p from Profesor p";
+        TypedQuery<Profesor> query = this.em.createQuery(jpql, Profesor.class);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorInicial(String inicial) {
+        String jpql = "select p from Profesor p where p.nombre like :inicial";
+        TypedQuery<Profesor > query = this.em.createQuery(jpql, Profesor.class)
+        .setParameter("inicial", inicial + "%");
+
+        return query.getResultList();
+
+    }
+
+    @Override
+    public Profesor seleccionarMasJoven() {
+        String jpql = "select p from Profesor p order by p.edad asc";
+
+        TypedQuery<Profesor> query = this.em.createQuery(jpql, Profesor.class);
+        query.setMaxResults(1);
+        return query.getSingleResult();
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorEdadMateria(Integer edad, String materia) {
+
+        String jpql = "select p from Profesor p where p.edad >:edad and p.materia=:materia";
+
+        TypedQuery<Profesor> query = this.em.createQuery(jpql, Profesor.class)
+        .setParameter("edad", edad)
+        .setParameter("materia", materia);
+
+        return query.getResultList();
     }
 
 }
