@@ -82,4 +82,9 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
         return query.getResultList();
     }
 
+
+
+
+
+
 }

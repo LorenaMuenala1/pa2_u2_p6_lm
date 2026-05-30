@@ -37,8 +37,10 @@ public class Main {
             System.out.println("-----------Buscando por rango fecha-----------");
             estudianteService.buscarPorRangoFecha(LocalDate.of(2003, 6, 1), LocalDate.of(2010, 4, 4))
                     .forEach(System.out::println);
-
             System.out.println("Total estudiantes: " + estudianteService.buscarContar());
+
+            System.out.println("-----------Buscando todos Native-----------");
+            estudianteService.buscarTodosNative().forEach(System.out::println);
             return 0;
         }
     }

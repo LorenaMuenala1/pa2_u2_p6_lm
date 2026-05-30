@@ -3,6 +3,8 @@ package ec.edu.uce.infrastucture.repository;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.postgresql.core.NativeQuery;
+
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -100,15 +102,44 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
         return myQuery.getSingleResult();
         
     }
+    //NATIVE QUERY -NO HAY ABSTRACCION 
+    //LENGUAJE ORIGINAL DE LA BASE DE DATOS
+    //SE USA SQL PURO NO JQPL
+    //MAS EFICIENTE EN CONSULTAS COMPLEJAS
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Estudiante> seleccioanrTodosNative() {
+        Query myQuery = this.em.createNativeQuery("select * from estudiante",Estudiante.class);
+        return myQuery.getResultList();
+    }
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     //Named Query
     //consultas reutilizables, debe estar a nivel de entidad
     //Query a la base de datos que le damos un nombre para poder reutilizar
     //una sola declaracion a nivel de entidad
     
-
-
-
     /*
      * Query JPQL Query
      * 1.1 TypedQuery:Resultados tipados, conoczco el tipo de resultado que espero
