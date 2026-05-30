@@ -46,4 +46,7 @@ public class ProfesorService {
     public List<Profesor> obtenerPorEdadMateria( Integer edad,String materia) {
         return this.profesorRepository.seleccionarPorEdadMateria(edad,  materia);
     }
+
+
+    
 }

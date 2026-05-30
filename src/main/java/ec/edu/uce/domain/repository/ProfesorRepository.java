@@ -21,4 +21,5 @@ public interface ProfesorRepository {
     //Buscar profesores mayores de 30 años y que enseñen la materia Matemáticas
     List<Profesor> seleccionarPorEdadMateria( Integer edad, String materia);
 
+
 }
