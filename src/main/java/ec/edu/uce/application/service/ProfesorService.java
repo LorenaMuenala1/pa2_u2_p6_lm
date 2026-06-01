@@ -47,6 +47,17 @@ public class ProfesorService {
         return this.profesorRepository.seleccionarPorEdadMateria(edad,  materia);
     }
 
+    public List<Profesor> obtenerMejoresPagadosTyped() {
+        return this.profesorRepository.seleccionarMejoresPagadosTyped();
+    }
+
+    public List<Profesor> obtenerTodosTyped() {
+        return this.profesorRepository.seleccionarTodosTyped();
+    }
+
+    public List<Profesor> obtenerPorInicialTyped(String inicial) {
+        return this.profesorRepository.seleccionarPorInicialTyped(inicial);
+    }
 
     
 }

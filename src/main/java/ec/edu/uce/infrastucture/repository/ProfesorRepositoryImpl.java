@@ -82,4 +82,24 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
         return query.getResultList();
     }
 
+    //Implementación de los métodos para Named Queries
+    @Override
+    public List<Profesor> seleccionarMejoresPagadosTyped() {
+        TypedQuery<Profesor> query = this.em.createNamedQuery("Profesor.seleccionarMejoresPagados", Profesor.class);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Profesor> seleccionarTodosTyped() {
+        TypedQuery<Profesor> query = this.em.createNamedQuery("Profesor.seleccionarTodos", Profesor.class);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorInicialTyped(String inicial) {
+        TypedQuery<Profesor> query = this.em.createNamedQuery("Profesor.seleccionarPorInicial", Profesor.class)
+                .setParameter("inicial", inicial + "%");
+        return query.getResultList();
+    }
+
 }

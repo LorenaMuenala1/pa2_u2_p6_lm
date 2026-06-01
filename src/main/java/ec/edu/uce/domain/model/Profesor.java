@@ -7,9 +7,16 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 
 @Entity
 @Table(name = "profesor")
+@NamedQueries({
+    @NamedQuery(name = "Profesor.seleccionarMejoresPagados", query = "SELECT p FROM Profesor p where p.activo = true AND p.sueldo > 1000"),
+    @NamedQuery(name = "Profesor.seleccionarTodos", query = "SELECT p FROM Profesor p"),
+    @NamedQuery(name = "Profesor.seleccionarPorInicial", query = "SELECT p FROM Profesor p where p.nombre like :inicial")
+})
 public class Profesor {
 
     @SequenceGenerator(name = "seq_profesor_generator", sequenceName = "seq_profesor", allocationSize = 1)
