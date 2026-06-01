@@ -24,15 +24,14 @@ public class Main {
             System.out.println("Conectando a la base de datos Postgres...");
             
 
-            System.out.println("-----------Buscando profesores mejores pagados typed-----------");
-            this.profesorService.obtenerMejoresPagadosTyped().forEach(System.out::println);
+            System.out.println("-----------Buscando profesores mejores pagados native-----------");
+            this.profesorService.obtenerMejoresPagadosNative().forEach(System.out::println);
 
-            System.out.println("-----------Buscando por inicial typed-----------");
-            this.profesorService.obtenerPorInicialTyped("A").forEach(System.out::println);
-
-            System.out.println("-----------Buscando todos los profesores typed-----------");
-            this.profesorService.obtenerTodosTyped().forEach(System.out::println);
-          
+            System.out.println("-----------Buscando todos los profesores native-----------");
+            this.profesorService.obtenerTodosNative().forEach(System.out::println);
+            
+            System.out.println("-----------Buscando por edad y materia native-----------");
+            this.profesorService.obtenerPorEdadMateriaNative(30, "Matemáticas").forEach(System.out::println);
 
             return 0;
         }

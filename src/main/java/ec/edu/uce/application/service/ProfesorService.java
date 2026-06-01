@@ -47,6 +47,8 @@ public class ProfesorService {
         return this.profesorRepository.seleccionarPorEdadMateria(edad,  materia);
     }
 
+    //Typed Queries
+
     public List<Profesor> obtenerMejoresPagadosTyped() {
         return this.profesorRepository.seleccionarMejoresPagadosTyped();
     }
@@ -59,5 +61,17 @@ public class ProfesorService {
         return this.profesorRepository.seleccionarPorInicialTyped(inicial);
     }
 
+    //Native Queries
+    public List<Profesor> obtenerMejoresPagadosNative() {
+        return this.profesorRepository.seleccionarMejoresPagadosNative();
+    }
+
+    public List<Profesor> obtenerTodosNative() {
+        return this.profesorRepository.seleccionarTodosNative();
+    }
+
+    public List<Profesor> obtenerPorEdadMateriaNative( Integer edad,String materia) {
+        return this.profesorRepository.seleccionarPorEdadMateriaNative(edad,  materia);
+    }
     
 }

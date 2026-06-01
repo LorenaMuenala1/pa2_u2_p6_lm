@@ -8,6 +8,7 @@ import ec.edu.uce.domain.repository.ProfesorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
@@ -100,6 +101,31 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
         TypedQuery<Profesor> query = this.em.createNamedQuery("Profesor.seleccionarPorInicial", Profesor.class)
                 .setParameter("inicial", inicial + "%");
         return query.getResultList();
+    }
+
+    //Implementación de los métodos para Native Queries
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> seleccionarMejoresPagadosNative() {
+        Query myQuery = this.em.createNativeQuery("SELECT * FROM profesor WHERE activo = true AND sueldo > 1000", Profesor.class);
+        return myQuery.getResultList();
+
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> seleccionarTodosNative() {
+        Query myQuery = this.em.createNativeQuery("SELECT * FROM profesor", Profesor.class);
+        return myQuery.getResultList();
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> seleccionarPorEdadMateriaNative(Integer edad, String materia) {
+        Query myQuery = this.em.createNativeQuery("SELECT * FROM profesor WHERE edad > :edad AND materia = :materia", Profesor.class)
+                .setParameter("edad", edad)
+                .setParameter("materia", materia);
+        return myQuery.getResultList();
     }
 
 }

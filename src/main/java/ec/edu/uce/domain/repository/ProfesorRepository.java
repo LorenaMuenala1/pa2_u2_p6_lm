@@ -21,9 +21,17 @@ public interface ProfesorRepository {
     //Buscar profesores mayores de 30 años y que enseñen la materia Matemáticas
     List<Profesor> seleccionarPorEdadMateria( Integer edad, String materia);
 
+    //Typed Queries
     List<Profesor> seleccionarMejoresPagadosTyped();
     List<Profesor> seleccionarTodosTyped();
     List<Profesor> seleccionarPorInicialTyped(String inicial);
+
+    //Native Queries
+    List<Profesor> seleccionarMejoresPagadosNative();
+    List<Profesor> seleccionarTodosNative();
+    List<Profesor> seleccionarPorEdadMateriaNative( Integer edad, String materia);
+    
+
 
 
 
