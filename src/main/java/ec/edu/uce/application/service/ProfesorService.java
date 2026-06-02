@@ -74,4 +74,6 @@ public class ProfesorService {
         return this.profesorRepository.seleccionarPorEdadMateriaNative(edad,  materia);
     }
     
+    
+
 }
