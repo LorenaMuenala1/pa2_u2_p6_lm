@@ -73,6 +73,23 @@ public class ProfesorService {
     public List<Profesor> obtenerPorEdadMateriaNative( Integer edad,String materia) {
         return this.profesorRepository.seleccionarPorEdadMateriaNative(edad,  materia);
     }
+
+    //Criteria API Queries
+    public List<Profesor> obtenerMejoresPagadosCriteria() {
+        return this.profesorRepository.seleccionarMejoresPagadosCriteria();
+    }   
+
+    public List<Profesor> obtenerTodosCriteria() {
+        return this.profesorRepository.seleccionarTodosCriteria();
+    }
+
+    public List<Profesor> obtenerPorInicialCriteria(String inicial) {
+        return this.profesorRepository.seleccionarPorInicialCriteria(inicial);
+    }
+
+    public List<Profesor> obtenerDinamicoCriteria(String nombre, Boolean activo) {
+        return this.profesorRepository.seleccionarDinamicoCriteria(nombre, activo);
+    }
     
     
 

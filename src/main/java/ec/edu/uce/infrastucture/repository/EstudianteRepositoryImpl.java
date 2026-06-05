@@ -170,6 +170,7 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
     //yo construyo mi consulta a traves de clases y metodos privstos por criteria api query
     
     
+    
 
 
 

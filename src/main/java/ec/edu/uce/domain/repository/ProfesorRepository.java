@@ -32,6 +32,11 @@ public interface ProfesorRepository {
     List<Profesor> seleccionarPorEdadMateriaNative( Integer edad, String materia);
     
 
+    //Criteria API Query
+    List<Profesor> seleccionarMejoresPagadosCriteria();
+    List<Profesor> seleccionarTodosCriteria();
+    List<Profesor> seleccionarPorInicialCriteria(String inicial);
+    List<Profesor> seleccionarDinamicoCriteria(String nombre, Boolean activo);
 
 
 
