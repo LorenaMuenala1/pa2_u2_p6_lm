@@ -20,7 +20,6 @@ import jakarta.persistence.Table;
     @NamedQuery(name = "Estudiante.contar", query= "SELECT COUNT (e)FROM Estudiante e ")
 
 
-
 })
 public class Estudiante {
 

@@ -1,6 +1,10 @@
 package ec.edu.uce;
 
+import java.time.LocalDateTime;
+
+import ec.edu.uce.application.service.CiudadanoService;
 import ec.edu.uce.application.service.EstudianteService;
+import ec.edu.uce.domain.model.Ciudadano;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -16,35 +20,20 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        EstudianteService estudianteService;
+        CiudadanoService ciudadanoService;
 
         @Override
         public int run(String... args) throws Exception {
 
             System.out.println("Conectando a la base de datos Postgres...");
 
-            System.out.println("-----------Buscando todos los estudiantes CRITERIA-----------");
+            Ciudadano c1 = new Ciudadano();
 
-            this.estudianteService.buscarTodosCriteria().forEach(System.out::println);
+            c1.setNombre("Marco");
+            c1.setFechaNacimiento(
+                    LocalDateTime.of(2000, 5, 15, 0, 0));
 
-            System.out.println("-----------Buscando por nombre CRITERIA-----------");
-
-            this.estudianteService.buscarPorNombreCriteria("Carla").forEach(System.out::println);
-
-            System.out.println("-----------Buscando por nombre y apellido Dinamico CRITERIA-----------");
-            System.out.println("-----------Caso 1-----------");
-            this.estudianteService.buscarDinamico("Vale", null).forEach(System.out::println);
-
-            System.out.println("-----------Caso 2-----------");
-            this.estudianteService.buscarDinamico("Aracely", "Muenala").forEach(System.out::println);
-
-             System.out.println("-----------Caso 3-----------");
-            this.estudianteService.buscarDinamico(null, "Muenala").forEach(System.out::println);
-
-            System.out.println("-----------Caso 4-----------");
-            this.estudianteService.buscarDinamico(null, null).forEach(System.out::println);
-
-
+            ciudadanoService.guardar(c1);
 
             return 0;
         }
