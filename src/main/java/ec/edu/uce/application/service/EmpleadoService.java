@@ -13,9 +13,6 @@ public class EmpleadoService {
     @Inject
     private EmpleadoRepository empleadoRepository;
    
-    
-
-
     @Transactional
     public void guardar(Empleado empleado){
         /*Ciudadano c3 = new Ciudadano();
