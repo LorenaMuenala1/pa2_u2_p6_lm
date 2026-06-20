@@ -15,4 +15,8 @@ public class PeliculaService {
         this.peliculaRepository.insertar(pelicula);
     }
 
+    public Pelicula buscarPorId(Integer id){
+        return this.peliculaRepository.buscar(id);
+    }
+
 }

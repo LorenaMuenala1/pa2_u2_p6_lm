@@ -19,6 +19,12 @@ public class ActorRepositoryImpl implements ActorRepository{
     public void insertar(Actor actor) {
         this.em.persist(actor);
     }
+
+
+    @Override
+    public Actor buscar(Integer id) {
+        return this.em.find(Actor.class,id);
+    }
     
 
 }

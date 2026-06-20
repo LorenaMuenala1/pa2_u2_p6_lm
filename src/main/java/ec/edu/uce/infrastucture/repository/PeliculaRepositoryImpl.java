@@ -19,5 +19,10 @@ public class PeliculaRepositoryImpl implements PeliculaRepository {
         this.em.persist(pelicula);
     }
 
+    @Override
+    public Pelicula buscar(Integer id) {
+        return this.em.find(Pelicula.class, id);
+    }
+
    
 }

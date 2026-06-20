@@ -4,5 +4,6 @@ import ec.edu.uce.domain.model.Actor;
 
 public interface ActorRepository {
     void insertar(Actor actor);
+    Actor buscar(Integer id);
 
 }

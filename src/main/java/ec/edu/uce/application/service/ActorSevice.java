@@ -15,4 +15,8 @@ public class ActorSevice {
 
     }
 
+    public Actor buscarPorId(Integer id){
+        return this.actorRepository.buscar(id);
+    }
+
 }

@@ -1,8 +1,5 @@
 package ec.edu.uce;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import ec.edu.uce.application.service.ActorSevice;
 import ec.edu.uce.application.service.PeliculaService;
 import ec.edu.uce.domain.model.Actor;
@@ -29,32 +26,71 @@ public class Main {
         @Override
         public int run(String... args) throws Exception {
 
-        
-        Actor actor1 = new Actor();
-        actor1.setNombre("Robert Downey Jr.");
 
-        Actor actor2 = new Actor();
-        actor2.setNombre("Chris Evans");
+            /* 
+        Pelicula p1 = new Pelicula();
+        p1.setTitulo("BlancaNieves");
 
-        actorService.guardar(actor1);
-        actorService.guardar(actor2);
+        Actor a1 = new Actor();
+        a1.setNombre("James Brooklyn");
+        a1.setPeliculas(List.of(p1));
+
+        Actor a2 = new Actor();
+        a2.setNombre("Juls Jeon");
+        a2.setPeliculas(List.of(p1));
+
+
+        List<Actor> actores = List.of(a1,a2);
+
+        p1.setActores(actores);
+
+        this.peliculaService.guardar(p1);
 
       
-        Pelicula pelicula1 = new Pelicula();
-        pelicula1.setTitulo("Avengers");
+        Actor a3 = new Actor();
+        a3.setNombre("Noah Sandler");
 
-        Pelicula pelicula2 = new Pelicula();
-        pelicula2.setTitulo("Iron Man");
+        Pelicula p3 = new Pelicula();
+        p3.setTitulo("Rapunzel");
 
-        peliculaService.guardar(pelicula1);
-        peliculaService.guardar(pelicula2);
+        Pelicula p4 = new Pelicula();
+        p4.setTitulo("Trnasformers");
 
-            
-        List<Actor> actoresIronMan = new ArrayList<>();
-        actoresIronMan.add(actor1);
-        actoresIronMan.add(actor2);
+        List<Pelicula> peliculas = List.of(p3,p4);
+        a3.setPeliculas(peliculas);
 
-        pelicula2.setActores(actoresIronMan);
+        this.actorService.guardar(a3);
+
+
+        */
+
+        System.out.println("---------Actor por Id y lista de peliculas ---------------------------");
+        Actor a1 = this.actorService.buscarPorId(6);
+        System.out.println(a1);
+
+        for(Pelicula pelicula : a1.getPeliculas()){
+            System.out.println(pelicula);
+        }
+
+        System.out.println("---------Pelicula por id y Lista de Actores---------------------------");
+
+        Pelicula p1 = this.peliculaService.buscarPorId(5);
+        System.out.println(p1);
+
+        for (Actor actor : p1.getActores()){
+            System.out.println(actor);
+        }
+
+
+
+       
+
+        
+        
+
+
+
+        
 
 
             return 0;
