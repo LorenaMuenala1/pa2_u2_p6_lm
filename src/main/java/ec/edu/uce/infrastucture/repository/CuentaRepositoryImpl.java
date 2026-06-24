@@ -22,6 +22,21 @@ public class CuentaRepositoryImpl implements CuentaRepository{
         return this.em.find(Cuenta.class, id);
     }
 
+    @Override
+    public void actualizar(Cuenta cuenta) {
+        this.em.merge(cuenta);
+    }
+
+    @Override
+    public Cuenta findByNumeroCuenta(String numeroCuenta) {
+
+        return em.createQuery(
+                    "SELECT c FROM Cuenta c WHERE c.numeroCuenta = :num",
+                    Cuenta.class)
+                .setParameter("num", numeroCuenta)
+                .getSingleResult();
+    }
+
    
 
   

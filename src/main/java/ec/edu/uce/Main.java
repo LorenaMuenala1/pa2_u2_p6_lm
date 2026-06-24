@@ -1,10 +1,9 @@
 package ec.edu.uce;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
+
 import ec.edu.uce.application.service.CuentaService;
 import ec.edu.uce.application.service.TransferenciaService;
-import ec.edu.uce.domain.model.Cuenta;
 import ec.edu.uce.domain.model.Transferencia;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -31,25 +30,26 @@ public class Main {
 
             System.out.println("Conectando a la base de datos Postgres...");
 
+            // cuentaService.crearCuentasIniciales();
+  
+            //Pruebas 
+            /*Cuenta origen = cuentaService.buscarPorCuenta("111111");
+            Cuenta destino = cuentaService.buscarPorCuenta("222222");
 
-            Cuenta cuentaOrigen = new Cuenta();
-            cuentaOrigen.setNumeroCuenta("PI-1234");
+            System.out.println("=== ANTES DE LA TRANSFERENCIA ===");
+            System.out.println(origen);
+            System.out.println(destino);
 
-            Cuenta cuentaDestino = new Cuenta();
-            cuentaDestino.setNumeroCuenta("PI-0987");
+            System.out.println("\n=== DESPUÉS DE LA TRANSFERENCIA ===");
+            System.out.println(origen);
+            System.out.println(destino);
 
-            cuentaService.crear(cuentaOrigen);
-            cuentaService.crear(cuentaDestino);
+            */
 
-        
-            Transferencia t = new Transferencia();
-            t.setMonto(new BigDecimal("1500.00"));
-            t.setFecha(LocalDate.now());
-            t.setCuentaOrigen(cuentaOrigen);
-            t.setCuentaDestino(cuentaDestino);
-            transferenciaService.crear(t);
+            Transferencia trans1 = transferenciaService.realizarTransferencia("77777", "222222",
+                    new BigDecimal(200.00));
 
-            System.out.println(t);
+            System.out.println(trans1);
 
             System.out.println("Transferencia realizada");
 
